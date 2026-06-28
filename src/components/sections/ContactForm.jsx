@@ -29,39 +29,18 @@ export default function ContactForm() {
   };
 
   return (
-    <section className="contact">
+    <section className="contact" id="contact">
       <h2>Have Questions?</h2>
       <form className="contact-form" onSubmit={handleSubmit}>
-        <input
-          name="name"
-          placeholder="Your name"
-          value={form.name}
-          onChange={handleChange}
-        />
-        <input
-          name="email"
-          type="email"
-          required
-          placeholder="Your email"
-          value={form.email}
-          onChange={handleChange}
-        />
-        <input
-          name="phone"
-          placeholder="Phone number (optional)"
-          value={form.phone}
-          onChange={handleChange}
-        />
-        <textarea
-          name="message"
-          placeholder="How can we help?"
-          rows={4}
-          value={form.message}
-          onChange={handleChange}
-        />
+        <input name="name" placeholder="Your name" value={form.name} onChange={handleChange} />
+        <input name="email" type="email" required placeholder="Your email" value={form.email} onChange={handleChange} />
+        <input name="phone" placeholder="Phone number (optional)" value={form.phone} onChange={handleChange} />
+        <textarea name="message" placeholder="How can we help?" rows={4} value={form.message} onChange={handleChange} />
+        <div className="btn-wrapper">
         <Button type="submit" disabled={submitting}>
           {submitting ? "Sending..." : "Send Message"}
         </Button>
+        </div>
       </form>
     </section>
   );

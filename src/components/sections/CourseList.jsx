@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useCourses } from "../../hooks/useCourses";
 import CourseCard from "./CourseCard.jsx";
+import TrialRequestModal from "./TrialRequestModal.jsx";
 import Spinner from "../common/Spinner.jsx";
 
 const LEVELS = [
@@ -12,6 +13,7 @@ const LEVELS = [
 
 export default function CourseList() {
   const [level, setLevel] = useState("");
+  const [trialCourse, setTrialCourse] = useState(null);
   const { courses, loading, error } = useCourses(level || undefined);
 
   return (
@@ -32,16 +34,20 @@ export default function CourseList() {
 
       {loading && <Spinner label="Loading courses..." />}
       {error && <p className="error-text">{error}</p>}
-
+ 
       {!loading && !error && (
         <div className="course-grid">
-          {courses.length === 0 ? (
+          {courses.length === 0 ? ( 
             <p>No courses found for this level yet.</p>
           ) : (
-            courses.map((course) => <CourseCard key={course.id} course={course} />)
+            courses.map((course) => (
+              <CourseCard key={course.id} course={course} onRequestTrial={setTrialCourse}/>
+            ))
           )}
         </div>
       )}
+ 
+      <TrialRequestModal course={trialCourse} onClose={() => setTrialCourse(null)} />
     </section>
   );
 }

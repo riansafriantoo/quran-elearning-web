@@ -24,11 +24,7 @@ export default function Testimonials() {
         <div className="testimonials-grid">
           {testimonials.map((t) => (
             <div className="testimonial-card" key={t.id}>
-              <img
-                src={t.studentPhotoUrl || "https://placehold.co/100x100?text=Student"}
-                alt={t.studentName}
-                className="testimonial-avatar"
-              />
+              <img src={t.studentPhotoUrl || "https://placehold.co/100x100?text=Student"} alt={t.studentName} className="testimonial-avatar" />
               <Stars rating={t.rating || 5} />
               <p className="testimonial-quote">"{t.quote}"</p>
               <p className="testimonial-name">{t.studentName}</p>

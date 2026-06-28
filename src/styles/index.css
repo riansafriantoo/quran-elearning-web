@@ -8,7 +8,7 @@
   --color-text-muted: #5b6b62;
   --color-border: #e2ded3;
   --radius: 10px;
-  --max-width: 1140px;
+  /* --max-width: 1140px; */
   --shadow: 0 4px 16px rgba(15, 122, 92, 0.08);
 }
 
@@ -40,7 +40,6 @@ a {
 }
 
 section {
-  max-width: var(--max-width);
   margin: 0 auto;
   padding: 64px 24px;
 }
@@ -55,6 +54,12 @@ section {
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
 }
 
 .btn:hover {
@@ -92,7 +97,7 @@ section {
 }
 
 .navbar-inner {
-  max-width: var(--max-width);
+  /* max-width: var(--max-width); */
   margin: 0 auto;
   padding: 16px 24px;
   display: flex;
@@ -104,6 +109,19 @@ section {
   font-weight: 800;
   font-size: 1.25rem;
   color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.navbar-brand-accent {
+  color: var(--color-primary);
 }
 
 .navbar-brand span {
@@ -260,6 +278,62 @@ section {
   margin-bottom: 0;
 }
 
+/* Trial request modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 42, 36, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 20px;
+}
+
+.modal-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px;
+  max-width: 420px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: slide-in 0.2s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+.modal-subtitle {
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-form input {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+
 /* Testimonials */
 .testimonials {
   text-align: center;
@@ -328,6 +402,7 @@ section {
 
 /* Contact */
 .contact {
+  text-align: center;
   background: var(--color-bg-alt);
 }
 

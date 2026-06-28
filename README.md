@@ -1,4 +1,4 @@
-# Al-Quran E-Learning — Web
+# Maheer, Al-Quran E-Learning — Web
 
 React + Vite landing page for the e-learning platform.
 
